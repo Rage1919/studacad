@@ -296,6 +296,11 @@ h1 {
   }
 }
 
+.how-col,
+.how-cell {
+  border-left: 1px solid var(--rule);
+}
+
 .how {
   display: flex;
   flex-wrap: wrap;
@@ -551,9 +556,11 @@ h1 {
 /* ---------- Phone: each subject row becomes a ruled line of the report ---------- */
 @media (max-width: 640px) {
   .report-kind {
-    justify-self: start;
-    grid-column: 1 / -1;
-    margin-top: -0.25rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .report-fields {
+    display: none !important;
   }
   .logo {
     height: 26px;
@@ -584,11 +591,11 @@ h1 {
   .grades { order: 3; }
   .report-foot { order: 4; margin-top: 0.9rem; }
   .report-intro p {
-    order: 5;
+    order: 2;
     max-width: none;
-    padding: 1.1rem 1.1rem 1.4rem;
-    border-top: 1px solid var(--rule);
-    font-size: 1rem;
+    padding: 0 1.1rem 0.2rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
   }
   .field-extra { display: none; }
   .grades caption { padding-top: 0.45rem; font-size: 0.74rem; }
@@ -666,8 +673,10 @@ h1 {
   }
   .tool {
     gap: 0;
-    padding: 0.3rem;
+    padding: 0.15rem;
+    border: 0;
     font-size: 0;
+    color: var(--ink-soft);
   }
   .sign {
     grid-template-columns: 1fr;
