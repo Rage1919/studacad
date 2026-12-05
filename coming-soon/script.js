@@ -1,110 +1,90 @@
 // ---------------------------------------------------------------------------
-// Studacad coming-soon page — edit these settings before going live.
+// Studacad coming-soon page: edit these settings before going live.
 // ---------------------------------------------------------------------------
 const CONFIG = {
-  // Launch moment in Botswana time (CAT, UTC+02:00).
+  // Launch moment in Botswana time (CAT, UTC+02:00). Placeholder date.
   launchDate: "2027-01-11T08:00:00+02:00",
 
-  // Where "Notify me" sign-ups are sent. Paste a form endpoint that accepts
-  // JSON POSTs (e.g. Formspree, Getform, a Supabase edge function). While it
-  // is empty, the button opens the visitor's email app addressed to
-  // `contactEmail` instead, so no sign-up is ever silently dropped.
+  // Where "Notify me" sign-ups are sent: a form endpoint that accepts JSON
+  // POSTs (e.g. Formspree, a Supabase edge function). While it is empty, the
+  // button opens the visitor's email app addressed to `contactEmail`, so no
+  // sign-up is ever silently dropped.
   notifyEndpoint: "",
 
   contactEmail: "hello@studacad.com",
 };
 
-// ---------- Rotating headline ----------
-const words = [
-  "coming soon",
-  "one tap away",
-  "made for PSLE",
-  "made for JCE",
-  "made for BGCSE",
-  "coming soon",
-];
-const rotator = document.getElementById("rotator");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (rotator && !reduceMotion) {
-  let index = 0;
-  setInterval(() => {
-    rotator.classList.add("out");
-    setTimeout(() => {
-      index = (index + 1) % words.length;
-      rotator.textContent = words[index];
-      rotator.classList.remove("out");
-    }, 350);
-  }, 2600);
-}
+document.documentElement.classList.add("js");
 
-// ---------- Countdown ----------
-const countdown = document.getElementById("countdown");
-const target = new Date(CONFIG.launchDate).getTime();
-const cells = {};
-countdown.querySelectorAll("[data-unit]").forEach((el) => {
-  cells[el.dataset.unit] = el;
+// ---------- Highlighter sweep: one row after another ----------
+document.querySelectorAll(".grades tbody tr").forEach((row, index) => {
+  row.style.setProperty("--row", index);
 });
 
-function setCell(unit, value) {
-  const text = String(value).padStart(2, "0");
-  const el = cells[unit];
-  if (el.textContent === text) return;
-  el.textContent = text;
-  el.classList.remove("tick");
-  void el.offsetWidth; // restart the animation
-  el.classList.add("tick");
-}
+// ---------- Countdown in the remark ----------
+const remark = document.getElementById("remark");
+const target = new Date(CONFIG.launchDate).getTime();
+const cells = {};
+remark.querySelectorAll("[data-unit]").forEach((el) => {
+  cells[el.dataset.unit] = el;
+});
 
 function updateCountdown() {
   const remaining = target - Date.now();
   if (remaining <= 0) {
-    countdown.classList.add("launched");
-    countdown.textContent = "We're live — welcome to Studacad! 🎉";
+    remark.classList.add("launched");
+    remark.textContent = "Open now. Welcome to Studacad.";
     clearInterval(timer);
     return;
   }
   const seconds = Math.floor(remaining / 1000);
-  setCell("days", Math.floor(seconds / 86400));
-  setCell("hours", Math.floor((seconds % 86400) / 3600));
-  setCell("minutes", Math.floor((seconds % 3600) / 60));
-  setCell("seconds", seconds % 60);
+  const values = {
+    days: Math.floor(seconds / 86400),
+    hours: Math.floor((seconds % 86400) / 3600),
+    minutes: Math.floor((seconds % 3600) / 60),
+    seconds: seconds % 60,
+  };
+  for (const [unit, value] of Object.entries(values)) {
+    cells[unit].textContent = String(value).padStart(2, "0");
+  }
 }
 const timer = setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// ---------- Notify form ----------
+// ---------- Signature line (waitlist) ----------
 const form = document.getElementById("notify");
 const note = document.getElementById("form-note");
+const input = form.elements.email;
+const button = form.querySelector("button");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function setNote(text, state) {
+  form.classList.toggle("error", state === "error");
+  note.classList.toggle("success", state === "success");
+  input.setAttribute("aria-invalid", state === "error" ? "true" : "false");
+  note.textContent = text;
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const input = form.elements.email;
   const email = input.value.trim();
-  form.classList.remove("error");
 
   if (!emailPattern.test(email)) {
-    void form.offsetWidth;
-    form.classList.add("error");
-    note.classList.remove("success");
-    note.textContent = "Please enter a valid email address.";
+    setNote("That email doesn’t look complete. Check it and try again, e.g. name@example.com.", "error");
     input.focus();
     return;
   }
 
   if (!CONFIG.notifyEndpoint) {
-    const subject = encodeURIComponent("Notify me when Studacad launches");
+    const subject = encodeURIComponent("Notify me when Studacad opens");
     const body = encodeURIComponent(`Please add ${email} to the Studacad launch list.`);
     window.location.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${body}`;
-    note.classList.add("success");
-    note.textContent = "Your email app should open — just press send and you're on the list.";
+    setNote("Your email app should open with a message ready. Press send and you’re on the list.", "success");
     return;
   }
 
-  const button = form.querySelector("button");
   button.disabled = true;
-  note.classList.remove("success");
-  note.textContent = "Adding you to the list…";
+  setNote("Adding you to the list…");
   try {
     const response = await fetch(CONFIG.notifyEndpoint, {
       method: "POST",
@@ -113,16 +93,15 @@ form.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error(String(response.status));
     form.reset();
-    note.classList.add("success");
-    note.textContent = "You're on the list! We'll email you the moment we launch. 🎉";
+    setNote("Signed. We’ll email you once, the day Studacad opens.", "success");
   } catch {
-    note.textContent = `Something went wrong. Please try again or email ${CONFIG.contactEmail}.`;
+    setNote(`We couldn’t save that just now. Try again, or email ${CONFIG.contactEmail}.`, "error");
   } finally {
     button.disabled = false;
   }
 });
 
-// ---------- Contact + year ----------
+// ---------- Contact and year ----------
 const contact = document.getElementById("contact-link");
 contact.href = `mailto:${CONFIG.contactEmail}`;
 contact.textContent = CONFIG.contactEmail;

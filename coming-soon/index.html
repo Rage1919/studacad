@@ -3,119 +3,199 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Studacad — Coming soon</title>
+    <title>Studacad — Opening soon</title>
     <meta
       name="description"
-      content="Studacad is coming soon: approved tutors and exam-focused revision for Botswana PSLE, JCE and BGCSE learners. Join the waitlist to hear first."
+      content="Studacad opens soon: subject tutors, video lessons, revision papers and quizzes in one account for PSLE, JCE and BGCSE. Leave your email to hear when we open."
     />
-    <meta name="theme-color" content="#0d052f" />
-    <meta property="og:title" content="Studacad — Coming soon" />
+    <meta name="theme-color" content="#f3f7fd" />
+    <meta property="og:title" content="Studacad — Opening soon" />
     <meta
       property="og:description"
-      content="Approved tutors and exam-focused revision for PSLE, JCE and BGCSE. Launching soon in Botswana."
+      content="Tutors, video lessons, revision papers and quizzes in one account for PSLE, JCE and BGCSE."
     />
     <meta property="og:image" content="images/studacad-share.jpg" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="backdrop" aria-hidden="true">
-      <span class="glow glow-a"></span>
-      <span class="glow glow-b"></span>
-      <span class="glow glow-c"></span>
-      <span class="grid"></span>
-    </div>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-tutor" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
+      </symbol>
+      <symbol id="i-video" viewBox="0 0 24 24">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+        <path d="m10.5 9.5 4 2.5-4 2.5z" />
+      </symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24">
+        <path d="M7 3.5h7l4 4v13H7z" />
+        <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
+      </symbol>
+      <symbol id="i-quiz" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="m8.5 12.2 2.4 2.4 4.8-5" />
+      </symbol>
+      <symbol id="i-credit" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M14.6 9.3c-.5-.8-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 2 2.6.8 2.6 2-1.1 2-2.6 2c-1.1 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M14 7l5 5-5 5" />
+      </symbol>
+    </svg>
 
-    <div class="chips" aria-hidden="true">
-      <span class="chip" style="--x: 6%; --y: 18%; --d: 0s">📐 Mathematics</span>
-      <span class="chip" style="--x: 80%; --y: 14%; --d: -2s">🧪 Chemistry</span>
-      <span class="chip" style="--x: 3%; --y: 64%; --d: -4s">📖 English</span>
-      <span class="chip" style="--x: 84%; --y: 58%; --d: -1s">🧬 Biology</span>
-      <span class="chip chip-gold" style="--x: 14%; --y: 86%; --d: -3s">⭐ BGCSE</span>
-      <span class="chip chip-gold" style="--x: 74%; --y: 86%; --d: -5s">🎯 PSLE</span>
-      <span class="chip" style="--x: 90%; --y: 36%; --d: -6s">⚡ Physics</span>
-      <span class="chip chip-gold" style="--x: 10%; --y: 40%; --d: -7s">🏆 JCE</span>
-    </div>
+    <main class="desk">
+      <article class="report" aria-labelledby="report-title">
+        <header class="report-head">
+          <img
+            class="logo"
+            src="images/studacad-logo.png"
+            alt="Studacad"
+            width="331"
+            height="71"
+          />
+          <p class="report-kind">Learner progress report</p>
+          <dl class="report-fields">
+            <div class="field-extra"><dt>Learner</dt><dd>Sample learner</dd></div>
+            <div><dt>Level</dt><dd>BGCSE · Form 5</dd></div>
+            <div class="field-extra"><dt>Term</dt><dd>Term 1, 2027</dd></div>
+            <div><dt>Status</dt><dd><span class="status-dot" aria-hidden="true"></span>Opening soon</dd></div>
+          </dl>
+        </header>
 
-    <header class="top">
-      <img
-        class="logo"
-        src="images/studacad-logo-white.png"
-        alt="Studacad"
-        width="331"
-        height="71"
-      />
-      <span class="badge"><span class="dot"></span> Launching soon</span>
-    </header>
+        <section class="report-intro">
+          <h1 id="report-title">Next term’s report starts on Studacad.</h1>
+          <p>
+            Subject tutors, video lessons, revision papers and quizzes in one
+            account, for <strong>PSLE</strong>, <strong>JCE</strong> and
+            <strong>BGCSE</strong>. Paid from one credit balance. We open soon.
+          </p>
+        </section>
 
-    <main class="hero">
-      <p class="eyebrow reveal" style="--r: 0">Botswana's new home for learning</p>
-      <h1 class="reveal" style="--r: 1">
-        Better grades are
-        <span class="rotator" aria-live="polite">
-          <span class="rotator-word" id="rotator">coming soon</span>
-        </span>
-      </h1>
-      <p class="lede reveal" style="--r: 2">
-        Approved tutors, exam-focused revision courses and simple credits for
-        <strong>PSLE</strong>, <strong>JCE</strong> and <strong>BGCSE</strong>
-        — all in one place. We're putting the final touches on Studacad.
-      </p>
+        <table class="grades">
+          <caption>
+            Sample report. Grades are illustrative targets, not results.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Subject</th>
+              <th scope="col" class="num-col">This term</th>
+              <th scope="col" class="num-col">Target</th>
+              <th scope="col">How Studacad helps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mathematics</th>
+              <td class="grade now" data-label="This term">C</td>
+              <td class="grade goal" data-label="Target"><mark>A</mark></td>
+              <td class="how-cell"><div class="how">
+                <span class="tool"><svg aria-hidden="true"><use href="#i-tutor" /></svg>Tutor</span>
+                <span class="tool"><svg aria-hidden="true"><use href="#i-paper" /></svg>Revision papers</span>
+              </div></td>
+            </tr>
+            <tr>
+              <th scope="row">Physics</th>
+              <td class="grade now" data-label="This term">D</td>
+              <td class="grade goal" data-label="Target"><mark>B</mark></td>
+              <td class="how-cell"><div class="how">
+                <span class="tool"><svg aria-hidden="true"><use href="#i-video" /></svg>Video lessons</span>
+                <span class="tool"><svg aria-hidden="true"><use href="#i-quiz" /></svg>Quizzes</span>
+              </div></td>
+            </tr>
+            <tr>
+              <th scope="row">English Language</th>
+              <td class="grade now" data-label="This term">C</td>
+              <td class="grade goal" data-label="Target"><mark>B</mark></td>
+              <td class="how-cell"><div class="how">
+                <span class="tool"><svg aria-hidden="true"><use href="#i-tutor" /></svg>Tutor</span>
+                <span class="tool"><svg aria-hidden="true"><use href="#i-quiz" /></svg>Quizzes</span>
+              </div></td>
+            </tr>
+            <tr>
+              <th scope="row">Biology</th>
+              <td class="grade now" data-label="This term">C</td>
+              <td class="grade goal" data-label="Target"><mark>A</mark></td>
+              <td class="how-cell"><div class="how">
+                <span class="tool"><svg aria-hidden="true"><use href="#i-video" /></svg>Video lessons</span>
+                <span class="tool"><svg aria-hidden="true"><use href="#i-paper" /></svg>Revision papers</span>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
 
-      <div class="countdown reveal" style="--r: 3" id="countdown" aria-label="Time until launch">
-        <div class="unit"><span class="num" data-unit="days">00</span><span class="label">Days</span></div>
-        <div class="sep">:</div>
-        <div class="unit"><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
-        <div class="sep">:</div>
-        <div class="unit"><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
-        <div class="sep">:</div>
-        <div class="unit"><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
-      </div>
+        <footer class="report-foot">
+          <section class="remark" aria-labelledby="remark-title">
+            <h2 id="remark-title">Studacad’s remark</h2>
+            <p class="remark-line" id="remark">
+              Opening in
+              <span class="count"><b data-unit="days">00</b> days</span>
+              <span class="count"><b data-unit="hours">00</b> h</span>
+              <span class="count"><b data-unit="minutes">00</b> min</span>
+              <span class="count"><b data-unit="seconds">00</b> s</span>
+            </p>
+            <p class="remark-note">On track for launch. Tutors are being approved now.</p>
+          </section>
 
-      <form class="notify reveal" style="--r: 4" id="notify" novalidate>
-        <label class="sr-only" for="email">Email address</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          placeholder="Enter your email"
-          required
-        />
-        <button type="submit">
-          Notify me
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
-        </button>
-      </form>
-      <p class="form-note reveal" style="--r: 5" id="form-note" role="status">
-        Be the first to know when we open. No spam — just one launch email.
-      </p>
+          <form class="sign" id="notify" novalidate aria-labelledby="sign-title">
+            <h2 id="sign-title">Parent, guardian or learner</h2>
+            <label class="sign-line" for="email">
+              <span class="sr-only">Email address</span>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                placeholder="your@email.com"
+                required
+                aria-describedby="form-note"
+              />
+            </label>
+            <button type="submit">
+              Notify me when you open
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </button>
+            <p class="form-note" id="form-note" role="status">
+              Sign with your email. We send one message when we open, nothing else.
+            </p>
+          </form>
+        </footer>
+      </article>
 
-      <ul class="features reveal" style="--r: 6">
-        <li>
-          <span class="icon">🎓</span>
-          <div><strong>Approved tutors</strong><span>Verified, subject-specialist tutors across Botswana.</span></div>
-        </li>
-        <li>
-          <span class="icon">📚</span>
-          <div><strong>Exam-ready courses</strong><span>Revision built around the PSLE, JCE and BGCSE syllabus.</span></div>
-        </li>
-        <li>
-          <span class="icon">💳</span>
-          <div><strong>Simple credits</strong><span>One credit per pula. Book lessons in a few taps.</span></div>
-        </li>
-      </ul>
+      <section class="key" aria-labelledby="key-title">
+        <h2 id="key-title">Key to the report</h2>
+        <dl>
+          <div>
+            <dt><svg aria-hidden="true"><use href="#i-tutor" /></svg>Tutor</dt>
+            <dd>Approved subject tutors, online or in person. Message them free before you book.</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="#i-video" /></svg>Video lessons</dt>
+            <dd>Tutorial videos organised by exam level and subject.</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="#i-paper" /></svg>Revision papers</dt>
+            <dd>Papers to download and practise exam questions.</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="#i-quiz" /></svg>Quizzes</dt>
+            <dd>Quick knowledge checks that save your score.</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="#i-credit" /></svg>Credits</dt>
+            <dd>One pula buys one credit, and one balance pays for all of it. Cancel before a lesson starts for a full refund.</dd>
+          </div>
+        </dl>
+      </section>
     </main>
 
-    <footer class="bottom">
-      <span>© <span id="year">2026</span> Studacad. Made in Botswana 🇧🇼</span>
+    <footer class="page-foot">
+      <span>© <span id="year">2026</span> Studacad · Botswana</span>
       <a id="contact-link" href="mailto:hello@studacad.com">hello@studacad.com</a>
     </footer>
 
