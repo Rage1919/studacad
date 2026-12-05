@@ -30,3 +30,5 @@ Signature interaction: on load, the yellow highlighter sweeps across each target
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 Build path for this round: code-led. The project default is comp, but this session had no image generation, so no comp could be made; the user was told and chose the layout from text previews. No `.impeccable/build/state.json` exists for that reason.
+
+Overdrive (user-approved, after comparing three working prototypes): a three.js WebGL scene of brand-coloured study objects (book, pencil, coins, play tile, quiz tile, revision paper) sits behind the report card. The objects are scroll-locked to the card edges, drift away from the pointer on springs and bob idly, and the card leans toward the pointer. On phones three objects peek above the card. Without WebGL the page is unchanged, and reduced motion gets one still frame.
