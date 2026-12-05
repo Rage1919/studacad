@@ -69,6 +69,12 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = input.value.trim();
 
+  if (!email) {
+    setNote("Enter your email so we can tell you when we open.", "error");
+    input.focus();
+    return;
+  }
+
   if (!emailPattern.test(email)) {
     setNote("That email doesn’t look complete. Check it and try again, e.g. name@example.com.", "error");
     input.focus();

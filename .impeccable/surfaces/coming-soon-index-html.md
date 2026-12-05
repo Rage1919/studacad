@@ -28,3 +28,5 @@ FORM: report-card structure, position 6 of 7 on the ranked list (dealt lead). se
 Signature interaction: on load, the yellow highlighter sweeps across each target grade, row by row (clip-path), then the remark's countdown ticks. Reduced motion shows everything already highlighted.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+Build path for this round: code-led. The project default is comp, but this session had no image generation, so no comp could be made; the user was told and chose the layout from text previews. No `.impeccable/build/state.json` exists for that reason.
