@@ -585,7 +585,7 @@ h1 {
   .report-intro { display: contents; }
   .report-intro h1 {
     order: 2;
-    padding: 1.3rem 1.1rem 0.4rem;
+    padding: 1.3rem 1.1rem 0.75rem;
     font-size: 1.95rem;
   }
   .grades { order: 3; }
